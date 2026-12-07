@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes to **My TV Cleaner** (`com.microponky.tvcleaner`) and bundled **FireGlass Home** (`com.microponky.firehome`).
+
+## [1.1.0] - 2026-12-07
+### Added
+- **4-Layer Zero-Flash Home Return (Fire OS):** Promoted `HomeWatcherService` to a silent Foreground Service (`startForeground`) for LMK immunity, switched primary detection to `logcat -b system` (`START u0` intent dispatch) + `ACTION_CLOSE_SYSTEM_DIALOGS` + `UsageStatsManager` fallback, and added an instant `<150 ms` non-focusable `TYPE_SYSTEM_ALERT` dark glass transition curtain paired with `PendingIntent.send()`.
+- **Individual Adjustable Widgets & Dock Density:** Independent live toggles for Clock/Date, 24-Hour Time, Wi-Fi, Free RAM, and Free Storage plus Dock Columns (`4` / `5` / `6`) configurable from both the TV frosted menu and the phone app.
+- **Adaptive Power Tools UI:** Automatically shows FireGlass Home controls only on Amazon Fire OS devices (Fire OS 5/6/7/8) and hides them completely on Android TV / Google TV devices.
+
+### Fixed
+- Fixed stretched borders when fewer than 6 apps were pinned by switching the dock to a horizontally centered `WRAP_CONTENT` capsule with locked 16:9 tile sizing.
+- Fixed telemetry widget text clipping with single-line ellipsis truncation and responsive compact padding.
+- Polished liquid glassmorphism across dock, header pills, widget chips, and frosted TV context menu at 60fps.
+
+## [1.0.0] - 2026-12-07
+### Added
+- Bottom-anchored 6-slot dock in a full-viewport hero layout with single-click Down/Up scrolling and removed `"ALL APPS"` header.
+- Unclipped outer glass focus halo (`1.06f`, `80 ms`) + `16dp` rounded inner banners and full-bleed redesigned glass cards for Appstore, Settings, Fire TV Home, and sideloaded apps.
+- Custom frosted-glass TV Context Menu overlay (replacing stock Android `AlertDialog`) with live **Move Left / Move Right** dock reordering and inline Wallpaper & Widgets panel.
+- 6 curated cinematic cached wallpapers: **Midnight Glass**, **Twilight Mist**, **Aurora Ribbon**, **Ember Dusk**, **Ocean Depth**, and **Pure OLED**.
+- Phone-side 2×3 wallpaper grid, Live Widget Strip toggle, and `◀` / `▶` pinned dock reordering.
+
+### Fixed
+- Fixed Fire OS 5 Settings button bouncing back to Fire TV Home by removing `Settings.ACTION_SETTINGS` and probing exported Fire OS Settings activities with Settings/HUD whitelisting.
+- Deduplicated Prime Video aliases (`com.amazon.avod` / `com.amazon.firebat`).
+
+## [0.9.0] - 2026-12-07
+### Added
+- Phone-side FireGlass Customizer (`ConfigReceiver` live ADB broadcasts for wallpapers, 1-tap Hide Amazon Bloat, Show All Hidden, and searchable Hide/Pin app manager).
+- Auto-deselect blocked system packages on fresh Fire OS 5 (`SDK <= 22`) scans in `SetupMachine`.
+
+### Fixed
+- Rewrote FireGlass Home rendering for 60fps on 1 GB RAM / Mali-450 (removed per-frame radial glow `ValueAnimator`, `setElevation()`, and per-focus drawable allocations).
+
+## [0.8.0] - 2026-12-07
+### Added
+- ADB `shell` v1 fallback (`Wire.kt`, `Streams.kt`, `Connection.kt`, `AdbSessionManager.kt`, `AdbTvSession.kt`, `Support.kt`) and SDK < 24 `push` + `pm install -r` installer for Fire OS 5.2.9.5 (`API 22`).
+- Initial pure-Java **FireGlass Home** (`minSdk 22`, v1+v2 signed) with 1-tap Backup, Install, Verify, and Auto-Rollback in Power Tools.
+
+## [0.7.2] - 2026-12-06
+### Added
+- 4-tab native `CytTheme`/`Glass` **Power Tools Pro** (`Remote | Speed | Apps | Sideload`), TV Animation Speed Tuner (`0x`/`0.5x`/`1.0x`), Live TV Screenshot (`MediaStore`), Installed TV App Manager, permanent PKCS12 signing, custom adaptive icon, and 2-repo public release pipeline (`promote-release.yml`) with in-app **Check for updates**.
+
+## [0.6.0] - 2026-12-06
+### Added
+- Rebranded to **My TV Cleaner** (`com.microponky.tvcleaner`), obsidian-indigo dark glass UI overhaul, 541 auto-imported TV profiles, 1-click upstream sync (`sync-upstream.yml`), and Live TV Preview & Widgets.
